@@ -16,7 +16,8 @@
 <body>
     <div class="layout">
         <section class="intro">
-            <button class="coin" type="button" aria-label="Flip portrait to see photo">
+            <div class="flip">
+            <button class="coin" type="button" aria-label="Flip the coin">
                 <span class="coin-inner">
                     <span class="coin-face coin-front">
                         <svg viewBox="0 0 100 100" role="img" aria-label="Illustrated portrait of Kartik">
@@ -42,6 +43,8 @@
                     </span>
                 </span>
             </button>
+            <p class="flip-result" aria-live="polite"></p>
+            </div>
             <div>
                 <h1>Kartik Uppalapati</h1>
                 <p class="tagline">Software engineer working on ML and safety systems.</p>
@@ -67,6 +70,7 @@
             <section>
                 <h2 class="label">Projects</h2>
                 <ul class="dl">
+                    <li><a href="https://coup123.up.railway.app" target="_blank" rel="noopener">Coup, a bluffing card game</a><span class="dash"></span><span class="meta">Node · Express</span></li>
                     <li><a href="https://123mmt.github.io/" target="_blank" rel="noopener">Learning Platform</a><span class="dash"></span><span class="meta">Node · Supabase</span></li>
                     <li><a href="https://github.com/KartikUppalapati/KartsDL" target="_blank" rel="noopener">KDL music downloader</a><span class="dash"></span><span class="meta">Electron</span></li>
                     <li><a href="https://github.com/KartikUppalapati/myShellProject" target="_blank" rel="noopener">Unix shell</a><span class="dash"></span><span class="meta">C · Lex · Yacc</span></li>
@@ -83,7 +87,7 @@
     </div>
 
     <script>
-        // Coin flip: hover turns it over once, click/tap tosses it (1.5 turns, lands on the other side)
+        // Coin: hover turns it over until the first click. A click flips it for real: heads is the drawing, tails the photo.
         var coin = document.querySelector('.coin');
         var inner = coin.querySelector('.coin-inner');
         var angle = 0;
@@ -92,9 +96,44 @@
             inner.style.transform = 'rotateY(' + angle + 'deg)';
             coin.classList.add('flipped');
         }
-        coin.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') turn(1); });
-        coin.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') turn(1); });
-        coin.addEventListener('click', function () { turn(3); });
+        coin.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !flipTimer) turn(1); });
+        coin.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !flipTimer) turn(1); });
+        // Shown when dummyjson.com is down, slow or only sends long quotes
+        var quotes = [
+            ['Fortune favors the bold.', 'Virgil'],
+            ['No great thing is created suddenly.', 'Epictetus'],
+            ['What stands in the way becomes the way.', 'Marcus Aurelius'],
+            ['The best way out is always through.', 'Robert Frost'],
+            ['I dwell in possibility.', 'Emily Dickinson'],
+            ['Simplicity is prerequisite for reliability.', 'Edsger Dijkstra'],
+            ['The only way to do great work is to love what you do.', 'Steve Jobs'],
+            ['If I have seen further, it is by standing on the shoulders of giants.', 'Isaac Newton']
+        ];
+        var result = document.querySelector('.flip-result');
+        var quote = 0;
+        var flipTimer;
+        coin.addEventListener('click', function () {
+            var tails = Math.random() < .5;
+            var showing = angle / 180 % 2 === 1;
+            turn(tails === showing ? 6 : 7);
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                coin.animate([{ transform: 'none' }, { transform: 'translateY(-36px) scale(1.15)' }, { transform: 'none' }], { duration: 800, easing: 'ease-in-out' });
+            }
+            result.textContent = '';
+            var online;
+            fetch('https://dummyjson.com/quotes/random/10').then(function (res) { return res.json(); }).then(function (list) {
+                // Up to 80 characters fits beside the coin without moving the page
+                online = list.find(function (q) { return (q.quote + q.author).length <= 80; });
+            }).catch(function () {}); // the built-in quotes cover it
+            clearTimeout(flipTimer);
+            flipTimer = setTimeout(function () {
+                quote = (quote + 1 + Math.floor(Math.random() * (quotes.length - 1))) % quotes.length; // never the same one twice in a row
+                var side = document.createElement('strong');
+                side.textContent = tails ? 'Tails' : 'Heads';
+                var text = online ? [online.quote, online.author] : quotes[quote];
+                result.append(side, '“' + text[0] + '” ' + text[1]);
+            }, 800);
+        });
 
         // Email: copy to clipboard instead of opening the mail app
         var copyBtn = document.querySelector('.copy');
