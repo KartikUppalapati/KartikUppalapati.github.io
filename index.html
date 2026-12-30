@@ -8,85 +8,231 @@
     <link rel="apple-touch-icon" href="images/favicon.png">
     <title>Kartik U - SWE</title>
     <meta name="description" content="Kartik Uppalapati, software engineer working on ML and safety systems.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <!-- Without JavaScript the page shows everything as one plain list -->
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-    <div class="layout">
-        <section class="intro">
-            <div class="flip">
-            <button class="coin" type="button" aria-label="Flip the coin">
-                <span class="coin-inner">
-                    <span class="coin-face coin-front">
-                        <svg viewBox="0 0 100 100" role="img" aria-label="Illustrated portrait of Kartik">
-                            <g stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M14 101 C16 84 28 76 42 73 L50 86 L58 73 C72 76 84 84 86 101 Z" fill="#111"/>
-                                <path d="M43 63 L43 74 L57 74 L57 63" fill="#fff"/>
-                                <path d="M42 73 L50 86 L58 73" fill="#fff"/>
-                                <path d="M44 75 L50 78 L44 81 Z M56 75 L50 78 L56 81 Z" fill="#111" stroke-width="1.5"/>
-                                <ellipse cx="31" cy="47" rx="3.5" ry="5.5" fill="#fff"/>
-                                <ellipse cx="69" cy="47" rx="3.5" ry="5.5" fill="#fff"/>
-                                <ellipse cx="50" cy="44" rx="19" ry="23" fill="#fff"/>
-                                <path d="M30 45 C27 28 38 17 52 18 C65 19 73 28 70 45 C68 36 64 31 58 30 C52 33 42 33 36 31 C33 34 31 39 30 45 Z" fill="#111"/>
-                                <path d="M38 40 Q42 37.5 46 39.5 M54 39.5 Q58 37.5 62 40" fill="none" stroke-width="2.8"/>
-                                <path d="M50 47 Q48 53 51 54" fill="none" stroke-width="2"/>
-                                <path d="M43 58 Q50 63.5 57 58" fill="none"/>
-                            </g>
-                            <circle cx="42" cy="45.5" r="1.7" fill="#111"/>
-                            <circle cx="58" cy="45.5" r="1.7" fill="#111"/>
-                        </svg>
-                    </span>
-                    <span class="coin-face coin-back">
-                        <img src="images/me.jpeg" alt="Photo of Kartik Uppalapati">
-                    </span>
-                </span>
-            </button>
-            <p class="flip-result" aria-live="polite"></p>
-            </div>
-            <div>
-                <h1>Kartik Uppalapati</h1>
-                <p class="tagline">Software engineer working on ML and safety systems.</p>
-            </div>
-            <p>Purdue CS and Math, 2022. Previously General Motors, now on the Link Safety team at Meta.</p>
-            <p class="small">Reach me at <button class="copy" type="button" data-email="kartik0109@gmail.com" title="Copy email">kartik0109@gmail.com</button> <span class="copy-status" aria-live="polite"></span></p>
-            <div class="icons">
-                <a href="https://github.com/KartikUppalapati" aria-label="GitHub" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
-                <a href="https://www.linkedin.com/in/kartiku" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg></a>
-                <a href="Kartik_U_Resume.pdf" aria-label="Résumé" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></a>
-            </div>
-        </section>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="folder" viewBox="0 0 24 24"><path d="M1 6a3 3 0 0 1 3-3h4l3 3h9a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3z" fill="#4aa8ee"/></symbol>
+        <symbol id="file" viewBox="0 0 24 24"><path d="M5 1h9l5 5v17H5z" fill="#fff" stroke="#9aa0ab" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 1v5h5" fill="none" stroke="#9aa0ab" stroke-width="1.5"/></symbol>
+    </svg>
 
-        <main>
-            <section>
-                <h2 class="label">Experience</h2>
-                <ul class="dl">
-                    <li><span>Meta</span><span class="dash"></span><span class="meta">2026–</span></li>
-                    <li><span>General Motors</span><span class="dash"></span><span class="meta">2023–2026</span></li>
-                    <li><span>Engineering Innovation</span><span class="dash"></span><span class="meta">2021–2022</span></li>
+    <!-- To add a file: put a link in its folder's nav, and an article with the matching id in main. -->
+    <div class="window">
+        <header class="bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <p class="title"></p>
+        </header>
+
+        <nav class="col root" aria-label="Files">
+            <a class="about-link" href="#about"><svg class="icon" aria-hidden="true"><use href="#file"/></svg><span>About me</span></a>
+            <a class="dir" href="#work"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg><span>Work</span></a>
+            <a class="dir" href="#projects"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg><span>Projects</span></a>
+            <a class="dir" href="#blog"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg><span>Blog</span></a>
+            <a href="Kartik_U_Resume.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#file"/></svg><span>Résumé</span></a>
+        </nav>
+        <nav class="col list" id="work" aria-label="Work">
+            <a href="#meta"><svg class="icon" aria-hidden="true"><use href="#file"/></svg><span>Meta</span><em>2026–</em></a>
+            <a href="#general-motors"><svg class="icon" aria-hidden="true"><use href="#file"/></svg><span>General Motors</span><em>2023–2026</em></a>
+            <a href="#engineering-innovation"><svg class="icon" aria-hidden="true"><use href="#file"/></svg><span>Engineering Innovation</span><em>2021–2022</em></a>
+        </nav>
+        <nav class="col list" id="projects" aria-label="Projects">
+            <a href="#coup"><svg class="icon" aria-hidden="true"><use href="#file"/></svg><span>Coup</span><em>Node</em></a>
+            <a href="#learning-platform"><svg class="icon" aria-hidden="true"><use href="#file"/></svg><span>Learning Platform</span><em>Supabase</em></a>
+            <a href="#kdl"><svg class="icon" aria-hidden="true"><use href="#file"/></svg><span>KDL</span><em>Electron</em></a>
+            <a href="#unix-shell"><svg class="icon" aria-hidden="true"><use href="#file"/></svg><span>Unix shell</span><em>C</em></a>
+        </nav>
+        <nav class="col list" id="blog" aria-label="Blog">
+            <!-- New posts go at the top. Copy the ai-coding article in main to start one. -->
+            <a href="#ai-coding"><svg class="icon" aria-hidden="true"><use href="#file"/></svg><span>I don't write code by hand anymore</span></a>
+        </nav>
+
+        <main tabindex="0" aria-label="Preview">
+            <article id="about">
+                <div class="flip">
+                    <button class="coin" type="button" aria-label="Flip the coin">
+                        <span class="coin-inner">
+                            <span class="coin-face coin-front">
+                                <svg viewBox="0 0 100 100" role="img" aria-label="Illustrated portrait of Kartik">
+                                <g stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 101 C16 84 28 76 42 73 L50 86 L58 73 C72 76 84 84 86 101 Z" fill="#111"/>
+                                    <path d="M43 63 L43 74 L57 74 L57 63" fill="#fff"/>
+                                    <path d="M42 73 L50 86 L58 73" fill="#fff"/>
+                                    <path d="M44 75 L50 78 L44 81 Z M56 75 L50 78 L56 81 Z" fill="#111" stroke-width="1.5"/>
+                                    <ellipse cx="31" cy="47" rx="3.5" ry="5.5" fill="#fff"/>
+                                    <ellipse cx="69" cy="47" rx="3.5" ry="5.5" fill="#fff"/>
+                                    <ellipse cx="50" cy="44" rx="19" ry="23" fill="#fff"/>
+                                    <path d="M30 45 C27 28 38 17 52 18 C65 19 73 28 70 45 C68 36 64 31 58 30 C52 33 42 33 36 31 C33 34 31 39 30 45 Z" fill="#111"/>
+                                    <path d="M38 40 Q42 37.5 46 39.5 M54 39.5 Q58 37.5 62 40" fill="none" stroke-width="2.8"/>
+                                    <path d="M50 47 Q48 53 51 54" fill="none" stroke-width="2"/>
+                                    <path d="M43 58 Q50 63.5 57 58" fill="none"/>
+                                </g>
+                                <circle cx="42" cy="45.5" r="1.7" fill="#111"/>
+                                <circle cx="58" cy="45.5" r="1.7" fill="#111"/>
+                            </svg>
+                            </span>
+                            <span class="coin-face coin-back">
+                                <img src="images/me.jpeg" alt="Photo of Kartik Uppalapati">
+                            </span>
+                        </span>
+                    </button>
+                    <p class="flip-result" aria-live="polite"></p>
+                </div>
+                <h1>Kartik Uppalapati</h1>
+                <p class="lead">Software engineer working on ML and safety systems.</p>
+                <p>Purdue CS and Math, 2022. Previously General Motors, now on the Link Safety team at Meta.</p>
+                <button class="button copy" type="button">Copy email</button>
+            </article>
+
+            <article id="meta">
+                <h2>Meta</h2>
+                <p>Software engineer, Link Safety<br>April 2026 to now</p>
+                <ul>
+                    <li>Health checks that pre-filter hundreds of millions of daily link requests</li>
+                    <li>Data pipelines behind URL screening</li>
+                    <li>Systems that identify and block malicious links</li>
                 </ul>
-            </section>
-            <section>
-                <h2 class="label">Projects</h2>
-                <ul class="dl">
-                    <li><a href="https://coup123.up.railway.app" target="_blank" rel="noopener">Coup, a bluffing card game</a><span class="dash"></span><span class="meta">Node · Express</span></li>
-                    <li><a href="https://123mmt.github.io/" target="_blank" rel="noopener">Learning Platform</a><span class="dash"></span><span class="meta">Node · Supabase</span></li>
-                    <li><a href="https://github.com/KartikUppalapati/KartsDL" target="_blank" rel="noopener">KDL music downloader</a><span class="dash"></span><span class="meta">Electron</span></li>
-                    <li><a href="https://github.com/KartikUppalapati/myShellProject" target="_blank" rel="noopener">Unix shell</a><span class="dash"></span><span class="meta">C · Lex · Yacc</span></li>
+            </article>
+            <article id="general-motors">
+                <h2>General Motors</h2>
+                <p>Software engineer<br>January 2023 to March 2026</p>
+                <ul>
+                    <li>ETL pipelines in Python and SQL with real-time anomaly alerts</li>
+                    <li>An XGBoost model that detects fires in electric vehicles</li>
+                    <li>A RAG assistant that explains technical data to non-technical teams</li>
                 </ul>
-            </section>
-            <section>
-                <h2 class="label">Blog</h2>
-                <ul class="dl">
-                    <!-- New posts go at the top. Copy blog/template.html to start one. -->
-                    <li><a href="blog/ai-coding.html">I don't write code by hand anymore</a><span class="dash"></span><span class="meta">Nov 7, 2026</span></li>
+            </article>
+            <article id="engineering-innovation">
+                <h2>Engineering Innovation</h2>
+                <p>Associate software engineer<br>September 2021 to August 2022</p>
+                <ul>
+                    <li>Python backend work on customer-facing tools</li>
+                    <li>Better client search results with NLP and Elasticsearch</li>
                 </ul>
-            </section>
+            </article>
+
+            <article id="coup">
+                <img class="shot" src="images/coup.png" width="1200" height="675" alt="Coup's start screen, with a hand of character cards">
+                <h2>Coup</h2>
+                <p>A bluffing card game, built with Node and Express.</p>
+                <a class="button" href="https://coup123.up.railway.app" target="_blank" rel="noopener">Play</a>
+            </article>
+            <article id="learning-platform">
+                <h2>Learning Platform</h2>
+                <p>A platform for Mind Mantra Tutoring, built with Node and Supabase.</p>
+                <a class="button" href="https://123mmt.github.io/" target="_blank" rel="noopener">Visit site</a>
+            </article>
+            <article id="kdl">
+                <h2>KDL</h2>
+                <p>A music downloader, built with Electron.</p>
+            </article>
+            <article id="unix-shell">
+                <h2>Unix shell</h2>
+                <p>A shell written in C with Lex and Yacc.</p>
+                <a class="button" href="https://github.com/KartikUppalapati/myShellProject" target="_blank" rel="noopener">View code</a>
+            </article>
+
+            <article id="ai-coding" class="post">
+                <h2>I don't write code by hand anymore</h2>
+                <time datetime="2026-11-07">November 7, 2026</time>
+                <p>Up until recently I wrote all my code by hand. Read the docs, figure out the logic, type it out, debug with print statements. Now AI writes pretty much all of it.</p>
+                <p>It started with autocomplete, then chatbots where I'd paste code back and forth. The big change was coding agents that can read the whole codebase, edit files and run commands. At that point I could just hand off a task.</p>
+                <p>My job now is mostly:</p>
+                <ul>
+                    <li>Deciding what to build and explaining it clearly</li>
+                    <li>Reading every diff before it ships</li>
+                    <li>Pushing back when it goes the wrong direction</li>
+                    <li>Testing that it actually works</li>
+                </ul>
+                <p>This site is a good example. The old version was a bloated dashboard template with a ton of unused plugins. I rebuilt it with an agent: it made a few mockups, I picked one, and we went back and forth on changes. The new one is one HTML page and a stylesheet.</p>
+                <p>It's not perfect. AI is confidently wrong sometimes, and it likes to overbuild if you let it. Knowing how to code is still what makes it useful, since you have to be able to tell when the output is bad.</p>
+                <p>If you haven't tried it yet, start with a side project and review everything it writes.</p>
+            </article>
         </main>
+
+        <nav class="contact" aria-label="Contact">
+            <button class="copy" type="button">Email</button>
+            <a href="https://github.com/KartikUppalapati" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/kartiku" target="_blank" rel="noopener">LinkedIn</a>
+        </nav>
+        <p class="copy-status" role="status"></p>
     </div>
 
     <script>
+        // Files: the address picks what is open, e.g. #projects or #coup, so any of them can be shared.
+        // On a wide screen a folder also previews its first file. On a phone each level is its own screen.
+        var win = document.querySelector('.window');
+        var main = document.querySelector('main');
+        var title = document.querySelector('.title');
+        var phone = matchMedia('(max-width: 760px)'); // same width as in styles.css
+        var levels = ['home', 'folder', 'file'];
+        var items = Array.from(document.querySelectorAll('.col a[href^="#"]'));
+        function itemFor(id) {
+            return items.find(function (el) { return el.hash === '#' + id; });
+        }
+        function current() {
+            return itemFor(location.hash.slice(1)) || itemFor('about');
+        }
+        function show() {
+            var item = current();
+            var inList = item.closest('.list');
+            var list = inList || (item.matches('.dir') ? document.getElementById(item.hash.slice(1)) : null);
+            var folder = list && itemFor(list.id);
+            var file = inList || !list ? item : phone.matches ? null : list.querySelector('a');
+            document.querySelectorAll('.list').forEach(function (el) { el.hidden = el !== list; });
+            document.querySelectorAll('article').forEach(function (el) { el.hidden = !file || '#' + el.id !== file.hash; });
+            items.forEach(function (el) {
+                if (el === item) el.setAttribute('aria-current', 'page');
+                else if (el === folder || el === file) el.setAttribute('aria-current', 'true');
+                else el.removeAttribute('aria-current');
+            });
+
+            var level = inList ? 'file' : list ? 'folder' : 'home';
+            var was = win.dataset.level;
+            if (was && was !== level) win.dataset.slide = levels.indexOf(level) > levels.indexOf(was) ? 'in' : 'out';
+            win.dataset.level = level;
+            title.textContent = folder ? folder.textContent.trim() : '';
+            document.title = list ? item.querySelector('span').textContent + ' · Kartik Uppalapati' : 'Kartik U - SWE';
+            main.scrollTop = 0;
+        }
+        items.forEach(function (el) {
+            el.addEventListener('click', function (e) {
+                if (e.metaKey || e.ctrlKey || e.shiftKey) return; // opening in a new tab or window
+                // Already previewed from its folder: don't add a Back step that changes nothing
+                if (el.matches('.dir') || document.getElementById(el.hash.slice(1)).hidden) return;
+                e.preventDefault();
+                location.replace(el.hash);
+            });
+        });
+        addEventListener('hashchange', function () {
+            show();
+            scrollTo(0, 0);
+        });
+        phone.addEventListener('change', show);
+        show();
+
+        // Arrow keys, like Finder's columns. They don't add Back steps.
+        document.addEventListener('keydown', function (e) {
+            if (phone.matches || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+            // Once you click or tab into a long preview, the arrows scroll it instead
+            if (main.contains(e.target) && main.scrollHeight > main.clientHeight) return;
+            var item = current();
+            var list = item.closest('.list');
+            var column = items.filter(function (el) { return el.closest('.col') === item.closest('.col'); });
+            var i = column.indexOf(item);
+            var next;
+            if (e.key === 'ArrowDown') next = column[i + 1];
+            else if (e.key === 'ArrowUp') next = column[i - 1];
+            else if (e.key === 'ArrowLeft') next = list && itemFor(list.id);
+            else if (e.key === 'ArrowRight') next = item.matches('.dir') && document.getElementById(item.hash.slice(1)).querySelector('a');
+            else return;
+            e.preventDefault();
+            if (!next) return;
+            location.replace(next.hash);
+            next.focus();
+        });
+
         // Coin: hover turns it over until the first click. A click flips it for real: heads is the drawing, tails the photo.
         var coin = document.querySelector('.coin');
         var inner = coin.querySelector('.coin-inner');
@@ -136,18 +282,21 @@
         });
 
         // Email: copy to clipboard instead of opening the mail app
-        var copyBtn = document.querySelector('.copy');
+        var email = 'kartik0109@gmail.com';
         var copyStatus = document.querySelector('.copy-status');
-        var copyTimer;
-        copyBtn.addEventListener('click', function () {
-            var email = copyBtn.dataset.email;
-            navigator.clipboard.writeText(email).then(function () {
-                copyStatus.textContent = 'Copied';
-            }, function () {
-                copyStatus.textContent = 'Copy failed, select it instead';
+        document.querySelectorAll('.copy').forEach(function (btn) {
+            var label = btn.textContent;
+            var copyTimer;
+            btn.addEventListener('click', function () {
+                navigator.clipboard.writeText(email).then(function () {
+                    btn.textContent = 'Copied!';
+                    copyStatus.textContent = 'Copied ' + email;
+                    clearTimeout(copyTimer);
+                    copyTimer = setTimeout(function () { btn.textContent = label; copyStatus.textContent = ''; }, 2000);
+                }, function () {
+                    location.href = 'mailto:' + email;
+                });
             });
-            clearTimeout(copyTimer);
-            copyTimer = setTimeout(function () { copyStatus.textContent = ''; }, 2000);
         });
     </script>
 </body>
