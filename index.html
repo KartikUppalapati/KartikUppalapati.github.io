@@ -180,6 +180,7 @@
             <a href="https://github.com/KartikUppalapati" target="_blank" rel="noopener">GitHub</a>
             <a href="https://www.linkedin.com/in/kartiku" target="_blank" rel="noopener">LinkedIn</a>
         </nav>
+        <p class="status"></p>
         <p class="copy-status" role="status"></p>
     </div>
 
@@ -198,6 +199,14 @@
         var levels = ['home', 'folder', 'file'];
         var items = Array.from(document.querySelectorAll('.col a[href^="#"]'));
         var duke = document.querySelector('.duke');
+        // The line at the bottom: items in the open folder, then visitors once GoatCounter answers
+        var statusLine = document.querySelector('.status');
+        var visitors = '';
+        function showStatus() {
+            var column = document.querySelector('.list:not([hidden])') || document.querySelector('.root');
+            var count = Array.from(column.children).filter(function (el) { return getComputedStyle(el).display !== 'none'; }).length;
+            statusLine.textContent = count + (count === 1 ? ' item' : ' items') + visitors;
+        }
         function itemFor(id) {
             return items.find(function (el) { return el.hash === '#' + id; });
         }
@@ -228,6 +237,7 @@
             back.textContent = up ? up.textContent.trim() : 'Home';
             title.textContent = folder ? folder.textContent.trim() : '';
             document.title = list ? item.querySelector('span').textContent + ' · Kartik Uppalapati' : 'Kartik U - SWE';
+            showStatus();
             main.scrollTop = 0;
             duke.hidden = true;
         }
@@ -247,6 +257,17 @@
         });
         phone.addEventListener('change', show);
         show();
+
+        // GoatCounter's site total, plus 773. If it can't be reached, the line only shows the items.
+        fetch('https://kartsballer25.goatcounter.com/counter/TOTAL.json').then(function (res) {
+            if (!res.ok) throw new Error(res.status);
+            return res.json();
+        }).then(function (data) {
+            var total = parseInt(String(data.count).replace(/\D/g, ''), 10); // the count comes with separators, like "1 204"
+            if (isNaN(total)) return;
+            visitors = ', ' + (total + 773).toLocaleString('en-US') + ' visitors';
+            showStatus();
+        }).catch(function () {});
 
         // The three dots. Styles for each state are in styles.css, for wide screens only.
         var dock = document.querySelector('.dock');
@@ -375,5 +396,8 @@
         console.log('%cHey, you found the console.', 'font: 650 28px -apple-system, system-ui, sans-serif; color: #0a64d8;');
         console.log('This whole site is one HTML file and a stylesheet, so have a look around.\nFound a bug, or just want to talk? ' + email);
     </script>
+    <!-- Counts visitors: https://kartsballer25.goatcounter.com -->
+    <script data-goatcounter="https://kartsballer25.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
