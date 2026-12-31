@@ -22,6 +22,7 @@
     <div class="window">
         <header class="bar">
             <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <a class="back" href="#about" hidden></a>
             <p class="title"></p>
         </header>
 
@@ -120,16 +121,30 @@
             </article>
             <article id="learning-platform">
                 <h2>Learning Platform</h2>
-                <p>A platform for Mind Mantra Tutoring, built with Node and Supabase.</p>
+                <p>The website for Mind Mantra Tutoring, which I co-founded. Built with Node and Supabase.</p>
+                <ul>
+                    <li>A dashboard for clients to track progress and finances</li>
+                </ul>
                 <a class="button" href="https://123mmt.github.io/" target="_blank" rel="noopener">Visit site</a>
             </article>
             <article id="kdl">
+                <img class="shot" src="images/kdl.png" width="1796" height="812" alt="KDL showing scanned songs with their covers and details">
                 <h2>KDL</h2>
-                <p>A music downloader, built with Electron.</p>
+                <p>A desktop music downloader, built with Electron.</p>
+                <ul>
+                    <li>Downloads songs with youtube-dl and ffmpeg</li>
+                    <li>Looks up the title, artist, album and cover with the Spotify API</li>
+                    <li>Lets you fix the details before saving</li>
+                </ul>
             </article>
             <article id="unix-shell">
+                <img class="shot" src="images/shell.png" width="1010" height="556" alt="The shell listing files and piping cat into grep">
                 <h2>Unix shell</h2>
                 <p>A shell written in C with Lex and Yacc.</p>
+                <ul>
+                    <li>Pipes, file redirection and built-in commands</li>
+                    <li>A line editor with command history and tab completion</li>
+                </ul>
                 <a class="button" href="https://github.com/KartikUppalapati/myShellProject" target="_blank" rel="noopener">View code</a>
             </article>
 
@@ -165,6 +180,7 @@
         var win = document.querySelector('.window');
         var main = document.querySelector('main');
         var title = document.querySelector('.title');
+        var back = document.querySelector('.back');
         var phone = matchMedia('(max-width: 760px)'); // same width as in styles.css
         var levels = ['home', 'folder', 'file'];
         var items = Array.from(document.querySelectorAll('.col a[href^="#"]'));
@@ -192,6 +208,10 @@
             var was = win.dataset.level;
             if (was && was !== level) win.dataset.slide = levels.indexOf(level) > levels.indexOf(was) ? 'in' : 'out';
             win.dataset.level = level;
+            var up = phone.matches && inList ? folder : null; // on a phone a file goes back to its folder
+            back.hidden = level === 'home';
+            back.hash = up ? up.hash : '#about';
+            back.textContent = up ? up.textContent.trim() : 'Home';
             title.textContent = folder ? folder.textContent.trim() : '';
             document.title = list ? item.querySelector('span').textContent + ' · Kartik Uppalapati' : 'Kartik U - SWE';
             main.scrollTop = 0;

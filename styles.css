@@ -34,6 +34,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .dots i:nth-child(2) { background: #febc2e; }
 .dots i:nth-child(3) { background: #28c840; }
 .title { font-size: 16px; font-weight: 600; }
+.back { display: none; align-items: center; gap: 8px; color: var(--accent); font-size: 15px; text-decoration: none; }
+.back::before { content: ""; width: 9px; height: 9px; border: solid; border-width: 0 0 2.2px 2.2px; transform: rotate(45deg); }
 .contact { position: absolute; top: 0; right: 24px; height: 58px; display: flex; align-items: center; gap: 20px; font-size: 15px; }
 .contact a { text-decoration: none; }
 .contact .copy { min-width: 56px; text-align: right; }
@@ -42,11 +44,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .col { padding: 12px 10px; font-size: 15px; box-shadow: 1px 0 #ececef; overflow-y: auto; }
 .col > * { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 10px; border-radius: 8px; text-decoration: none; }
 .col > *:focus-visible { outline-offset: -2px; }
-.col span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.col span { min-width: 0; line-height: 1.35; }
 .col em { display: none; }
-/* Outside the name, so long names shorten before it. The margin cancels the row's gap. */
-.col > *:not(.dir)::after { content: ".txt"; margin-left: -10px; }
-.col a[href$=".pdf"]::after { content: ".pdf"; }
+.col > *:not(.dir) span::after { content: ".txt"; }
+.col a[href$=".pdf"] span::after { content: ".pdf"; }
 .icon { flex: none; width: 22px; height: 22px; }
 .dir::after { content: "›" / ""; margin-left: auto; color: #777; }
 
@@ -80,7 +81,10 @@ article li + li { margin-top: 9px; }
     #about { padding-top: 72px; }
 }
 @media (min-width: 761px) and (max-width: 960px) {
-    .js .window:not([data-level=home]) { grid-template-columns: 160px 210px minmax(0, 1fr); }
+    /* Two columns: the open folder and its preview. Back leads to the top folder. */
+    .js .window:not([data-level=home]) { grid-template-columns: 250px minmax(0, 1fr); }
+    .js .window:not([data-level=home]) .root { display: none; }
+    .back { display: flex; }
     article { padding: 32px; }
 }
 /* Short windows: tighten up so the preview fits without scrolling */
@@ -124,16 +128,17 @@ article li + li { margin-top: 9px; }
     .window { width: auto; margin: 0; padding-bottom: 32px; border-radius: 0; box-shadow: none; display: flex; flex-direction: column; overflow: visible; overflow-x: clip; }
     main { overflow: visible; }
 
-    .bar { display: block; height: auto; padding: 44px 20px 0; background: none; }
+    .bar { display: block; height: auto; padding: 14px 20px 0; background: none; }
     .dots, .about-link { display: none !important; }
-    .title { margin: 0 0 18px; font-size: 33px; line-height: 1.15; letter-spacing: -.03em; font-weight: 680; }
-    [data-level=home] .bar, [data-level=file] .bar, [data-level=folder] .root, [data-level=folder] main, [data-level=folder] .contact,
+    .back { display: inline-flex; min-height: 44px; font-size: 17px; }
+    [data-level=file] article { padding-top: 12px; scroll-margin-top: 80px; } /* keeps Back in view when a link opens a file directly */
+    .title { margin: 6px 0 18px; font-size: 33px; line-height: 1.15; letter-spacing: -.03em; font-weight: 680; }
+    [data-level=home] .bar, [data-level=file] .title, [data-level=folder] .root, [data-level=folder] main, [data-level=folder] .contact,
     [data-level=file] .col, [data-level=file] .contact { display: none; }
 
     .col { order: 1; margin: 0 20px; padding: 6px; border-radius: 18px; background: var(--soft); box-shadow: none; font-size: 17px; }
     .col > * { gap: 14px; padding: 13px 12px; border-radius: 12px; }
     .col > *:active { background: #e6e9ed; }
-    .col > *:not(.dir)::after { margin-left: -14px; }
     .col em { order: 1; display: block; margin-left: auto; font-style: normal; font-size: 15px; color: var(--muted); white-space: nowrap; }
 
     .contact { order: 2; position: static; height: auto; margin: 16px 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
