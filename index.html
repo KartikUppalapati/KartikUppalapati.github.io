@@ -21,7 +21,11 @@
     <!-- To add a file: put a link in its folder's nav, and an article with the matching id in main. -->
     <div class="window">
         <header class="bar">
-            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div class="dots">
+                <button type="button" data-window="closed" aria-label="Close window"><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M2 2l5 5M7 2l-5 5"/></svg></button>
+                <button type="button" data-window="minimized" aria-label="Minimize window"><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1.5 4.5h6"/></svg></button>
+                <button type="button" data-window="full" aria-label="Fill the screen"><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M4.5 1.5v6M1.5 4.5h6"/></svg></button>
+            </div>
             <a class="back" href="#about" hidden></a>
             <p class="title"></p>
         </header>
@@ -114,6 +118,11 @@
             </article>
 
             <article id="coup">
+                <div class="duke" hidden>
+                    <img src="images/duke.svg" alt="">
+                    <strong>Duke</strong>
+                    <span>I don't believe you.</span>
+                </div>
                 <img class="shot" src="images/coup.png" width="1200" height="675" alt="Coup's start screen, with a hand of character cards">
                 <h2>Coup</h2>
                 <p>A bluffing card game, built with Node and Express.</p>
@@ -174,6 +183,10 @@
         <p class="copy-status" role="status"></p>
     </div>
 
+    <!-- What's left on the desktop once the window is closed or minimized -->
+    <button class="desktop-folder" type="button" aria-label="Open window"><svg aria-hidden="true"><use href="#folder"/></svg><span>Kartik</span></button>
+    <button class="dock" type="button" aria-label="Kartik Uppalapati"></button>
+
     <script>
         // Files: the address picks what is open, e.g. #projects or #coup, so any of them can be shared.
         // On a wide screen a folder also previews its first file. On a phone each level is its own screen.
@@ -184,6 +197,7 @@
         var phone = matchMedia('(max-width: 760px)'); // same width as in styles.css
         var levels = ['home', 'folder', 'file'];
         var items = Array.from(document.querySelectorAll('.col a[href^="#"]'));
+        var duke = document.querySelector('.duke');
         function itemFor(id) {
             return items.find(function (el) { return el.hash === '#' + id; });
         }
@@ -215,6 +229,7 @@
             title.textContent = folder ? folder.textContent.trim() : '';
             document.title = list ? item.querySelector('span').textContent + ' · Kartik Uppalapati' : 'Kartik U - SWE';
             main.scrollTop = 0;
+            duke.hidden = true;
         }
         items.forEach(function (el) {
             el.addEventListener('click', function (e) {
@@ -226,15 +241,53 @@
             });
         });
         addEventListener('hashchange', function () {
+            if (win.inert) setWindow(''); // Back and Forward bring a closed window back
             show();
             scrollTo(0, 0);
         });
         phone.addEventListener('change', show);
         show();
 
+        // The three dots. Styles for each state are in styles.css, for wide screens only.
+        var dock = document.querySelector('.dock');
+        var desktopFolder = document.querySelector('.desktop-folder');
+        function setWindow(state) {
+            document.body.dataset.window = state;
+            win.inert = !phone.matches && (state === 'closed' || state === 'minimized');
+        }
+        document.querySelectorAll('.dots button').forEach(function (dot) {
+            dot.addEventListener('click', function () {
+                var state = dot.dataset.window;
+                setWindow(state === document.body.dataset.window ? '' : state);
+                if (state === 'closed') desktopFolder.focus();
+                if (state === 'minimized') dock.focus();
+            });
+        });
+        [dock, desktopFolder].forEach(function (el) {
+            el.addEventListener('click', function () {
+                setWindow('');
+                main.focus();
+            });
+        });
+        phone.addEventListener('change', function () { setWindow(''); });
+
+        // Type "duke" while Coup is open to get your bluff called
+        var typed = '';
+        var dukeTimer;
+        document.addEventListener('keydown', function (e) {
+            if (win.inert || e.key.length > 1 || e.metaKey || e.ctrlKey || e.altKey) return;
+            typed = (typed + e.key.toLowerCase()).slice(-4);
+            if (typed !== 'duke' || document.getElementById('coup').hidden) return;
+            main.scrollTop = 0;
+            duke.hidden = false;
+            document.querySelector('.copy-status').textContent = 'Duke: I don\'t believe you.';
+            clearTimeout(dukeTimer);
+            dukeTimer = setTimeout(function () { duke.hidden = true; }, 4000);
+        });
+
         // Arrow keys, like Finder's columns. They don't add Back steps.
         document.addEventListener('keydown', function (e) {
-            if (phone.matches || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+            if (phone.matches || win.inert || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
             // Once you click or tab into a long preview, the arrows scroll it instead
             if (main.contains(e.target) && main.scrollHeight > main.clientHeight) return;
             var item = current();
@@ -318,6 +371,9 @@
                 });
             });
         });
+
+        console.log('%cHey, you found the console.', 'font: 650 28px -apple-system, system-ui, sans-serif; color: #0a64d8;');
+        console.log('This whole site is one HTML file and a stylesheet, so have a look around.\nFound a bug, or just want to talk? ' + email);
     </script>
 </body>
 </html>

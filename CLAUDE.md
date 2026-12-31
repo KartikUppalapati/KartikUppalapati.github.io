@@ -15,6 +15,7 @@ Personal site: a static GitHub Pages site in plain HTML and CSS, with no build s
 ## Gotchas
 - The phone layout starts at 760px, set in both `styles.css` and the script in `index.html`. From 761px to 960px an open folder replaces the first column, with a Back link in the title bar.
 - `index.css`, `js/` and `plugins/` are left over from an old dashboard template. The site doesn't use them.
+- Easter eggs in `index.html`: the three window dots work, typing `duke` with Coup open deals a card, and the console says hello.
 - The coin flip fetches quotes from dummyjson.com and falls back to the built-in list.
 
 ## Git
