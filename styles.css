@@ -78,7 +78,6 @@ article li + li { margin-top: 9px; }
 }
 @keyframes deal { from { transform: translate(140px, -160px) rotate(35deg) rotateY(180deg); opacity: 0; } }
 .button { display: inline-block; min-width: 72px; margin-top: 24px; padding: 8px 20px; border-radius: 99px; background: var(--accent); color: #fff; font-size: 16px; font-weight: 550; text-align: center; text-decoration: none; }
-.button.copy { min-width: 124px; }
 @media (hover: hover) {
     .col > *:not([aria-current]):hover { background: var(--soft); }
     .contact :hover { color: var(--accent); }
@@ -183,7 +182,6 @@ article li + li { margin-top: 9px; }
     [data-level=file] .status { display: none; }
 
     article { padding: 44px 20px 28px; }
-    #about .copy { display: none; } /* Email is in the contact row */
     article h1 { margin-top: 18px; font-size: 33px; }
     article .lead { margin: 8px 0; font-size: 17px; }
     article .button { display: block; padding: 14px; border-radius: 16px; font-size: 17px; }
