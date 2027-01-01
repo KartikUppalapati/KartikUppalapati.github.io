@@ -158,7 +158,8 @@ article li + li { margin-top: 9px; }
 /* Phones: one screen at a time, like the Files app */
 @media (max-width: 760px) {
     body { background: #fff; }
-    .window { width: auto; margin: 0; padding-bottom: 32px; border-radius: 0; box-shadow: none; display: flex; flex-direction: column; overflow: visible; overflow-x: clip; }
+    html { scroll-padding-bottom: 44px; } /* so the status line never hides a focused link */
+    .window { width: auto; min-height: 100vh; min-height: 100dvh; margin: 0; border-radius: 0; box-shadow: none; display: flex; flex-direction: column; overflow: visible; overflow-x: clip; }
     main { overflow: visible; }
 
     .bar { display: block; height: auto; padding: 14px 20px 0; background: none; }
@@ -178,8 +179,8 @@ article li + li { margin-top: 9px; }
     .contact > * { padding: 12px 0; border-radius: 14px; background: var(--soft); color: #0a5bc4; font-weight: 550; text-align: center; }
     .contact .copy { text-align: center; }
 
-    .status { order: 3; margin-top: 8px; font-size: 15px; }
-    [data-level=file] .status { display: none; }
+    /* Stays at the bottom of the screen. It keeps its own space, so the end of a long page isn't covered. */
+    .status { order: 3; position: sticky; z-index: 2; bottom: 0; margin-top: auto; padding: 7px 20px; background: var(--bar); box-shadow: 0 -1px #ececef; font-size: 14px; }
 
     article { padding: 44px 20px 28px; }
     article h1 { margin-top: 18px; font-size: 33px; }
