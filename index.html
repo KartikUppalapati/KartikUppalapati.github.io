@@ -257,16 +257,19 @@
         phone.addEventListener('change', show);
         show();
 
-        // GoatCounter's site total, plus 773. If it can't be reached, the line only shows the items.
+        // GoatCounter's site total, plus 773. Some ad blockers stop the request, so then it says "773+ visitors".
+        function showVisitors(text) {
+            visitors = ', ' + text + ' visitors';
+            showStatus();
+        }
         fetch('https://kartsballer25.goatcounter.com/counter/TOTAL.json').then(function (res) {
             if (!res.ok) throw new Error(res.status);
             return res.json();
         }).then(function (data) {
             var total = parseInt(String(data.count).replace(/\D/g, ''), 10); // the count comes with separators, like "1 204"
-            if (isNaN(total)) return;
-            visitors = ', ' + (total + 773).toLocaleString('en-US') + ' visitors';
-            showStatus();
-        }).catch(function () {});
+            if (isNaN(total)) throw new Error('no count');
+            showVisitors((total + 773).toLocaleString('en-US'));
+        }).catch(function () { showVisitors('773+'); });
 
         // The three dots. Styles for each state are in styles.css, for wide screens only.
         var dock = document.querySelector('.dock');

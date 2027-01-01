@@ -16,7 +16,7 @@ Personal site: a static GitHub Pages site in plain HTML and CSS, with no build s
 - The phone layout starts at 760px, set in both `styles.css` and the script in `index.html`. From 761px to 960px an open folder replaces the first column, with a Back link in the title bar.
 - `index.css`, `js/` and `plugins/` are left over from an old dashboard template. The site doesn't use them.
 - Easter eggs in `index.html`: the three window dots work, typing `duke` with Coup open deals a card, and the console says hello.
-- GoatCounter (site code `kartsballer25`) counts visits. The line at the bottom of the window shows its total plus 773, and only the item count if GoatCounter can't be reached.
+- GoatCounter (site code `kartsballer25`) counts visits. The line at the bottom of the window shows its total plus 773, or "773+ visitors" if GoatCounter can't be reached, which is common with ad blockers.
 - The coin flip fetches quotes from dummyjson.com and falls back to the built-in list.
 
 ## Git
