@@ -124,7 +124,7 @@ article li + li { margin-top: 9px; }
 @media (min-width: 761px) and (max-height: 640px) {
     article, #about { padding-top: 28px; padding-bottom: 24px; }
     article h1 { margin-top: 18px; }
-    .shot { height: 200px; object-fit: cover; object-position: center; }
+    .shot { max-height: 200px; object-fit: cover; object-position: center; }
 }
 
 /* Avatar coin: illustration on the front, photo on the back */
